@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUCHO SPORTS | FC Points</title>
+<style>
+:root{--bg:#08090b;--panel:#111317;--panel2:#17191e;--red:#b52b22;--orange:#ff6a00;--text:#f5f5f5;--muted:#9297a1;--green:#39d98a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:radial-gradient(circle at 80% 10%,#3a160d 0,transparent 28%),linear-gradient(135deg,#070809,#121316 55%,#08090a);color:var(--text);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(135deg,transparent 45%,#ff5d0012 46%,#ff5d0012 48%,transparent 49%),linear-gradient(45deg,transparent 45%,#9b231a10 46%,#9b231a10 48%,transparent 49%);background-size:90px 90px}
+button,input{font:inherit}.hidden{display:none!important}
+.nav{position:sticky;top:0;z-index:20;height:74px;background:#090a0ced;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 5%;box-shadow:0 10px 40px #0008}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1px}
+.logoMark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,var(--orange),#7e1713);display:grid;place-items:center;box-shadow:0 0 25px #ff5b0035;font-size:20px}
+.logo span{color:#fff}.logo em{font-style:normal;color:#ff6a00}
+.navlinks{display:flex;gap:8px}.navlinks button{border:0;background:transparent;color:#aaaeb7;padding:11px 14px;border-radius:10px;cursor:pointer}.navlinks button:hover,.navlinks button.active{background:#ffffff0c;color:#fff}
+.container{width:min(1180px,92%);margin:auto}.hero{padding:75px 0 45px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.kicker{color:#ff6a00;font-weight:800;letter-spacing:3px;font-size:12px;margin-bottom:15px}.hero h1{font-size:clamp(44px,7vw,82px);line-height:.92;letter-spacing:-4px}.hero h1 b{color:transparent;background:linear-gradient(90deg,#fff,#ff6a00);background-clip:text}.hero p{color:#a7abb4;max-width:620px;margin:24px 0;font-size:18px;line-height:1.6}
+.heroCard{height:330px;border:1px solid #ffffff12;border-radius:30px;background:radial-gradient(circle at 50% 30%,#ff650020,transparent 40%),linear-gradient(145deg,#1d2025,#0b0c0e);display:grid;place-items:center;box-shadow:inset 0 1px #fff1,0 30px 80px #0008;position:relative;overflow:hidden}
+.heroCard:after{content:"";width:280px;height:280px;border-radius:50%;border:1px solid #ff650055;box-shadow:0 0 80px #ff650020;transform:rotate(25deg)}
+.heroBall{position:absolute;font-size:105px;filter:drop-shadow(0 20px 20px #000);z-index:2}
+.section{padding:35px 0 80px}.sectionHead{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}.sectionHead h2{font-size:32px}.sectionHead p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:linear-gradient(145deg,#171a1f,#0e1013);border:1px solid #ffffff12;border-radius:20px;padding:15px;position:relative;overflow:hidden;transition:.25s;box-shadow:0 15px 45px #0005}
+.card:hover{transform:translateY(-7px);border-color:#ff650055;box-shadow:0 20px 60px #0008,0 0 30px #ff650012}
+.packArt{height:145px;border-radius:14px;background:radial-gradient(circle,#ff6a0025,transparent 50%),linear-gradient(135deg,#25292e,#0b0d0f);display:grid;place-items:center;font-size:54px;margin-bottom:14px;position:relative}
+.packArt:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 15px,#ff4d0010 16px 18px)}
+.card h3{font-size:20px}.price{font-size:23px;font-weight:900;margin:8px 0 15px}.muted{color:var(--muted);font-size:13px}
+.btn{width:100%;border:0;border-radius:12px;padding:13px 16px;background:linear-gradient(135deg,#ff7200,#b92319);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 25px #ff4d0025;transition:.2s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.badge{position:absolute;top:24px;left:24px;background:#ff6500;color:#111;font-size:10px;font-weight:900;padding:6px 9px;border-radius:999px}
+.screen{padding:55px 0 90px;min-height:calc(100vh - 74px)}
+.panel{max-width:760px;margin:auto;background:linear-gradient(145deg,#171a1f,#0d0f12);border:1px solid #ffffff14;border-radius:26px;padding:32px;box-shadow:0 30px 100px #0009}
+.panel h2{font-size:32px;margin-bottom:8px}.panel>p{color:var(--muted);margin-bottom:25px}
+.steps{display:flex;gap:8px;margin-bottom:25px}.dot{height:5px;flex:1;background:#292c31;border-radius:5px}.dot.on{background:linear-gradient(90deg,#ff7100,#b51f19)}
+.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.platform{border:1px solid #ffffff12;background:#0c0e11;padding:22px;border-radius:16px;color:#ddd;cursor:pointer;text-align:center}.platform:hover,.platform.selected{border-color:#ff6500;background:#ff650010}.icon{font-size:32px;margin-bottom:8px}
+label{display:block;color:#d7d9dd;font-weight:700;margin:16px 0 8px}input{width:100%;background:#0a0c0f;border:1px solid #ffffff18;color:#fff;padding:14px;border-radius:12px;outline:none}input:focus{border-color:#ff6500}
+.row{display:flex;gap:12px}.row>*{flex:1}.summary{background:#0a0c0f;border:1px solid #ffffff10;border-radius:15px;padding:18px;margin:18px 0}.line{display:flex;justify-content:space-between;padding:7px 0;color:#bfc3ca}.line.total{border-top:1px solid #ffffff12;margin-top:8px;padding-top:15px;color:#fff;font-size:20px;font-weight:900}
+.alert{padding:13px;border-radius:12px;margin:12px 0;font-weight:700}.error{background:#7c181822;color:#ff8d83;border:1px solid #ff4d0030}.success{background:#39d98a14;color:#62e9a2;border:1px solid #39d98a35}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.method{border:1px solid #ffffff12;padding:17px;border-radius:13px;text-align:center;background:#0b0d10;cursor:pointer}.method.selected{border-color:#ff6500;box-shadow:0 0 20px #ff650012}
+.loader{width:80px;height:80px;border:4px solid #ffffff12;border-top-color:#ff6500;border-radius:50%;animation:spin 1s linear infinite;margin:30px auto}
+.face{width:145px;height:145px;border-radius:50%;border:2px solid #ff6500;margin:20px auto;display:grid;place-items:center;font-size:60px;box-shadow:0 0 50px #ff650030;position:relative}.face:after{content:"";position:absolute;left:10px;right:10px;height:3px;background:#ff9a50;animation:scan 1.5s infinite}
+.check{width:110px;height:110px;border-radius:50%;background:#39d98a18;border:2px solid var(--green);display:grid;place-items:center;margin:0 auto 25px;font-size:60px;color:var(--green);animation:pop .5s ease}
+.codes{display:grid;gap:12px}.codeCard{padding:18px;border:1px solid #ffffff12;border-radius:16px;background:#0c0e11}.codeCard strong{color:#ff7915}.codeResult{margin-top:12px;color:#d4d7dc;line-height:1.55}
+footer{border-top:1px solid #ffffff10;padding:24px 5% 12px;text-align:center;color:#777;background:#070809}
+.footerMain{display:flex;justify-content:center;gap:18px;align-items:center;color:#999;font-size:13px;margin-bottom:12px}
+.footerMain b{color:#ddd;letter-spacing:1px}.footerMain span{color:#777}
+.parodyBar{display:inline-block;max-width:900px;padding:7px 14px;border:1px solid #ffffff0d;border-radius:999px;background:#0c0d0f;color:#696d75;font-size:10px;letter-spacing:.2px}
+.warning{color:#ff9b76;font-weight:800;margin:10px 0}.author{color:#aaa;margin-top:12px}.warning{color:#ff9b76;font-weight:800;margin:10px 0}.author{color:#aaa;margin-top:12px}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes scan{0%,100%{transform:translateY(-45px)}50%{transform:translateY(45px)}}@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.navlinks button{padding:8px;font-size:12px}}
+@media(max-width:600px){.nav{height:auto;min-height:68px;padding:12px 4%;flex-wrap:wrap;gap:8px}.navlinks{width:100%;justify-content:center;overflow:auto}.hero{padding-top:45px}.hero h1{letter-spacing:-2px}.grid,.platforms,.methods{grid-template-columns:1fr 1fr}.panel{padding:22px}.row{flex-direction:column}.grid .card:last-child{grid-column:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo"><div class="logoMark">⚡</div><div>TRUCHO <em>SPORTS</em></div></div>
+  <div class="navlinks">
+    <button class="active" onclick="showHome()">JUEGOS</button>
+    <button onclick="showHome()">FC POINTS</button>
+    <button onclick="showCodes()">RECLAMAR UN CÓDIGO</button>
+  </div>
+</nav>
+
+<main id="app"></main>
+
+<footer>
+  <div class="footerMain"><b>TRUCHO SPORTS</b><span>Hecho por Bistolfi ツ</span></div>
+  <div class="parodyBar">⚠ PARODIA · Esta página es ficticia. No se realizan transacciones reales ni se procesan pagos.</div>
+</footer>
+
+<script>
+const packs=[
+ ["100 FC Points","US$0.99","⚽"],
+ ["500 FC Points","US$4.99","🔥"],
+ ["1,050 FC Points","US$9.99","💥"],
+ ["1,600 FC Points","US$14.99","🏆"],
+ ["2,800 FC Points","US$24.99","⚡"],
+ ["5,900 FC Points","US$49.99","🌋"],
+ ["12,000 FC Points","US$99.99","👑"],
+ ["18,500 FC Points","US$149.99","💎"]
+];
+let selectedPack=null, platform="", gamertag="", method="", promo=false, step=1;
+
+function showHome(){
+ document.getElementById("app").innerHTML=`
+ <section class="hero container">
+  <div>
+   <div class="kicker">TRUCHO SPORTS™ / GAMING STORE</div>
+   <h1>FC <b>POINTS</b><br>REIMAGINADOS.</h1>
+   <p>Una tienda ficticia de FC Points con estética premium, magma, piedra y demasiada tecnología para una compra que no existe.</p>
+   <button class="btn" style="max-width:230px" onclick="document.getElementById('packs').scrollIntoView()">VER PACKS →</button>
+  </div>
+  <div class="heroCard"><div class="heroBall">⚽</div></div>
+ </section>
+ <section class="section container" id="packs">
+  <div class="sectionHead"><div><h2>Packs de FC Points</h2><p>Elegí tu pack favorito.</p></div></div>
+  <div class="grid">${packs.map((p,i)=>`
+   <article class="card">
+    ${i===3?'<div class="badge">POPULAR</div>':''}
+    <div class="packArt">${p[2]}</div>
+    <div class="muted">TRUCHO SPORTS</div><h3>${p[0]}</h3><div class="price">${p[1]}</div>
+    <button class="btn" onclick="startPurchase(${i})">COMPRAR</button>
+   </article>`).join("")}</div>
+ </section>`;
+ window.scrollTo(0,0);
+}
+
+function shell(title,subtitle,content){
+ document.getElementById("app").innerHTML=`<section class="screen container"><div class="panel">
+ <div class="kicker">TRUCHO SPORTS / FC POINTS</div><h2>${title}</h2><p>${subtitle}</p>${content}</div></section>`;
+ window.scrollTo(0,0);
+}
+
+function startPurchase(i){selectedPack=i;platform="";gamertag="";method="";promo=false;step=1;platformScreen()}
+
+function progress(n){return `<div class="steps">${[1,2,3,4].map(x=>`<div class="dot ${x<=n?'on':''}"></div>`).join("")}</div>`}
+
+function platformScreen(){
+ step=1;
+ shell("¿DÓNDE JUGÁS?","Seleccioná tu plataforma para continuar.",
+ progress(1)+`<div class="platforms">
+ ${["🎮|PLAYSTATION","🟢|XBOX","🖥️|PC"].map(x=>{let [a,b]=x.split("|");return `<div class="platform ${platform===b?'selected':''}" onclick="platform='${b}';platformScreen()"><div class="icon">${a}</div><b>${b}</b></div>`}).join("")}</div>
+ ${platform?`<button class="btn" style="margin-top:20px" onclick="gamertagScreen()">CONTINUAR →</button>`:""}`);
+}
+function gamertagScreen(){
+ step=2;
+ shell("IDENTIFICÁ TU CUENTA","Introducí un gamertag ficticio para la simulación.",
+ progress(2)+`<label>GAMERTAG</label><input id="gt" placeholder="Ej: Jugador123" value="${gamertag}">
+ <div id="err"></div><button class="btn" style="margin-top:20px" onclick="saveGT()">CONTINUAR →</button>`);
+}
+function saveGT(){let v=document.getElementById("gt").value.trim();if(!v){document.getElementById("err").innerHTML='<div class="alert error">Introducí un gamertag para continuar.</div>';return}gamertag=v;paymentScreen()}
+function paymentScreen(){
+ step=3;let price=parseFloat(packs[selectedPack][1].replace("US$",""));let total=promo?(price*.33):price;
+ shell("CONFIRMÁ TU COMPRA","Seleccioná un método de demostración. No se realiza ningún cobro.",
+ progress(3)+`<div class="summary"><div class="line"><span>Pack</span><b>${packs[selectedPack][0]}</b></div><div class="line"><span>Plataforma</span><b>${platform}</b></div><div class="line"><span>Gamertag</span><b>${esc(gamertag)}</b></div></div>
+ <div class="methods">${["💳 VISA","💳 MASTERCARD","💙 MERCADO PAGO"].map(x=>`<div class="method ${method===x?'selected':''}" onclick="method='${x}';paymentScreen()">${x}</div>`).join("")}</div>
+ <label>CÓDIGO PROMOCIONAL <span class="muted">(opcional)</span></label>
+ <div class="row"><input id="promoInput" placeholder="Introducir código..." value="${promo?'VAMOSBOCA':''}"><button class="btn" style="max-width:160px" onclick="applyPromo()">APLICAR</button></div>
+ <div id="promoMsg">${promo?'<div class="alert success">¡VAMOSBOCA aplicado! 67% OFF .</div>':''}</div>
+ <div class="summary"><div class="line"><span>Precio original</span><span>${packs[selectedPack][1]}</span></div>${promo?'<div class="line"><span>Descuento</span><span>67% OFF</span></div>':''}<div class="line total"><span>TOTAL</span><span>US$${total.toFixed(2)}</span></div></div>
+ <button class="btn" ${!method?'disabled style="opacity:.45;cursor:not-allowed"':''} onclick="method&&processing()">PROCESAR COMPRA →</button>`);
+}
+function applyPromo(){let v=document.getElementById("promoInput").value.trim();if(v==="VAMOSBOCA"){promo=true;paymentScreen()}else document.getElementById("promoMsg").innerHTML='<div class="alert error">Código inválido. Probá nuevamente.</div>'}
+function processing(){
+ shell("PROCESANDO COMPRA","Estamos verificando tu simulación...",progress(4)+`<div class="loader"></div><p style="text-align:center">Verificando información...<br><span class="muted"></span></p>`);
+ setTimeout(authScreen,1800)
+}
+function authScreen(){
+ shell("VERIFICAR COMPRA","Confirmá la simulación con una autenticación visual ficticia.",
+ progress(4)+`<div class="face">🙂</div><p style="text-align:center">Escaneo biométrico <b>SIMULADO</b></p><button class="btn" style="margin-top:20px" onclick="finish()">CONFIRMAR</button>`);
+}
+function finish(){
+ let price=parseFloat(packs[selectedPack][1].replace("US$",""));let total=promo?price*.33:price;
+ shell("COMPRA REALIZADA","La simulación terminó correctamente.",
+ `<div class="check">✓</div><div class="summary">
+ <div class="line"><span>Pack</span><b>${packs[selectedPack][0]}</b></div>
+ <div class="line"><span>Plataforma</span><b>${platform}</b></div>
+ <div class="line"><span>Gamertag</span><b>${esc(gamertag)}</b></div>
+ <div class="line"><span>Precio original</span><span>${packs[selectedPack][1]}</span></div>
+ ${promo?'<div class="line"><span>Descuento</span><span>67% OFF</span></div>':''}
+ <div class="line total"><span>TOTAL</span><span>US$${total.toFixed(2)}</span></div>
+ <div class="line"><span>ID</span><span>TRUCHO-2026-${Math.floor(1000+Math.random()*9000)}</span></div></div>
+ <div class="alert success">SIMULACIÓN COMPLETADA — NO SE REALIZÓ NINGÚN PAGO.</div>
+ <div class="summary" style="margin-top:20px"><b style="font-size:18px">😈 MENSAJE DE TRUCHO SPORTS</b><p style="margin:12px 0 0;color:#ddd">“Gracias por adquirir tus FC Points y confiar una vez más en nosotros. Pero, lamentablemente, hemos clausurado tus FC Points.”</p><p style="margin:10px 0 0;color:#ff9a76">El supuesto desbloqueo es parte de la broma. No envíes dinero a ninguna persona.</p></div>
+ <button class="btn" onclick="showHome()">VOLVER A LA TIENDA</button>`);
+}
+
+function showCodes(){
+ shell("RECLAMAR CÓDIGOS","Introducí uno de tus códigos secretos.",
+ `<div class="row"><input id="codeInput" placeholder="Código secreto..."><button class="btn" style="max-width:170px" onclick="redeem()">RECLAMAR</button></div>
+ <div id="codeMsg" style="margin-top:15px"></div>
+ <div class="codes" style="margin-top:25px">
+ <div class="codeCard"><strong>🔒 CÓDIGOS SECRETOS</strong><div class="codeResult">Solo los códigos válidos mostrarán una recompensa. Los códigos no se revelan públicamente.</div></div>
+ </div>`);
+}
+function redeem(){
+ let c=document.getElementById("codeInput").value.trim();
+ let results={
+ "067239021":'<div class="alert success">¡CÓDIGO ENCONTRADO!<br>Recompensa: <b>2 FC Points</b><br><span class="muted">La recompensa forma parte de la experiencia de la página.</span></div>',
+ "Sosaelignacio67":'<div class="alert success">Recompensa: <b>0 FC Points</b><br>Había, pero se terminaron, se los robó el Rabia 💀</div>',
+ "0734962":'<div class="alert success">¡CÓDIGO SECRETO ENCONTRADO!<br>Recompensa: código para la demostración.<br><br><b>2267 43-6010</b><br><button class="btn" style="margin-top:12px" onclick="navigator.clipboard?.writeText(\'2267 43-6010\');this.textContent=\'COPIADO ✓\'">COPIAR CÓDIGO</button></div>',
+ "VAMOSBOCA":'<div class="alert success">No ganás nada, pero sos exitoso en la vida. El creador de Trucho SPORTS te desea lo mejor ❤️</div>',
+ "Hola":'<div class="alert success">El dueño de esta página también te manda saludos 👋</div>'
+ };
+ document.getElementById("codeMsg").innerHTML=results[c]||'<div class="alert error">CÓDIGO NO RECONOCIDO ❌</div>';
+}
+function esc(s){return s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+showHome();
+</script>
+</body>
+</html>
